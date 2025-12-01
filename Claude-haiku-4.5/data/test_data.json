@@ -1,0 +1,291 @@
+{
+  "test_cases": [
+    {
+      "id": "determinism_basic",
+      "name": "Basic Determinism",
+      "category": "correctness",
+      "input": {
+        "name": "Hello World",
+        "ensure_unique": false
+      },
+      "expected_output": {
+        "slug": "hello-world",
+        "source": "generated",
+        "cache_hit": false
+      },
+      "assertions": [
+        "slug == 'hello-world'",
+        "source == 'generated'",
+        "cache_hit == false"
+      ]
+    },
+    {
+      "id": "determinism_repeated",
+      "name": "Determinism - Repeated Calls",
+      "category": "correctness",
+      "input": {
+        "name": "Test Name",
+        "ensure_unique": false,
+        "call_count": 3
+      },
+      "expected_output": {
+        "all_slugs_identical": true,
+        "first_cache_hit": false,
+        "second_cache_hit": true,
+        "third_cache_hit": true
+      },
+      "assertions": [
+        "call_1_slug == call_2_slug == call_3_slug",
+        "call_2_cache_hit == true",
+        "call_3_cache_hit == true"
+      ]
+    },
+    {
+      "id": "uniqueness_multi",
+      "name": "Unique Mode - Multiple Calls",
+      "category": "correctness",
+      "input": {
+        "name": "Unique Name",
+        "ensure_unique": true,
+        "call_count": 5
+      },
+      "expected_output": {
+        "all_unique": true,
+        "all_start_with_base": true,
+        "base": "unique-name",
+        "source": "unique",
+        "cache_hit": false
+      },
+      "assertions": [
+        "len(set([slug_1, slug_2, slug_3, slug_4, slug_5])) == 5",
+        "all(s.startswith('unique-name-') for s in slugs)",
+        "all(cache_hit == false for all calls)"
+      ]
+    },
+    {
+      "id": "batch_duplicates",
+      "name": "Batch with Duplicates",
+      "category": "correctness",
+      "input": {
+        "names": ["Apple", "Banana", "Apple", "Cherry", "Banana"],
+        "ensure_unique": false
+      },
+      "expected_output": {
+        "Apple": "apple",
+        "Banana": "banana",
+        "Cherry": "cherry",
+        "result_size": 3,
+        "cache_hits": 2
+      },
+      "assertions": [
+        "len(result) == 3",
+        "result['Apple'] == 'apple'",
+        "result['Banana'] == 'banana'",
+        "result['Cherry'] == 'cherry'",
+        "cache_stats['cache_hits'] >= 2"
+      ]
+    },
+    {
+      "id": "batch_order_irrelevant",
+      "name": "Batch Order Irrelevant",
+      "category": "correctness",
+      "input_pairs": [
+        {
+          "names": ["A", "B", "C"],
+          "ensure_unique": false
+        },
+        {
+          "names": ["C", "B", "A"],
+          "ensure_unique": false
+        }
+      ],
+      "expected_output": {
+        "result_1": {"A": "a", "B": "b", "C": "c"},
+        "result_2": {"A": "a", "B": "b", "C": "c"},
+        "equal": true
+      },
+      "assertions": [
+        "result_1 == result_2"
+      ]
+    },
+    {
+      "id": "case_insensitive",
+      "name": "Case Insensitivity",
+      "category": "correctness",
+      "input_pairs": [
+        {"name": "HELLO", "ensure_unique": false},
+        {"name": "hello", "ensure_unique": false},
+        {"name": "HeLLo", "ensure_unique": false}
+      ],
+      "expected_output": {
+        "all_slugs_identical": true,
+        "slug": "hello"
+      },
+      "assertions": [
+        "slug_1 == slug_2 == slug_3 == 'hello'"
+      ]
+    },
+    {
+      "id": "special_chars",
+      "name": "Special Characters Normalization",
+      "category": "correctness",
+      "input": {
+        "name": "Hello... World!!!",
+        "ensure_unique": false
+      },
+      "expected_output": {
+        "slug": "hello-world"
+      },
+      "assertions": [
+        "slug == 'hello-world'"
+      ]
+    },
+    {
+      "id": "whitespace_trim",
+      "name": "Leading/Trailing Whitespace",
+      "category": "correctness",
+      "input": {
+        "name": "  Hello World  ",
+        "ensure_unique": false
+      },
+      "expected_output": {
+        "slug": "hello-world"
+      },
+      "assertions": [
+        "slug == 'hello-world'"
+      ]
+    },
+    {
+      "id": "empty_string_error",
+      "name": "Empty String Validation",
+      "category": "error_handling",
+      "input": {
+        "name": "",
+        "ensure_unique": false
+      },
+      "expected_error": {
+        "type": "ValueError",
+        "error_code": "INVALID_INPUT",
+        "message_contains": "empty"
+      },
+      "assertions": [
+        "exception type == ValueError",
+        "error_code == 'INVALID_INPUT'"
+      ]
+    },
+    {
+      "id": "oversized_input_error",
+      "name": "Input Size Validation",
+      "category": "error_handling",
+      "input": {
+        "name": "x" * 2000,
+        "ensure_unique": false
+      },
+      "expected_error": {
+        "type": "ValueError",
+        "error_code": "INVALID_INPUT",
+        "message_contains": "length"
+      },
+      "assertions": [
+        "exception type == ValueError",
+        "error_code == 'INVALID_INPUT'"
+      ]
+    },
+    {
+      "id": "null_input_error",
+      "name": "Null Input Validation",
+      "category": "error_handling",
+      "input": {
+        "name": null,
+        "ensure_unique": false
+      },
+      "expected_error": {
+        "type": "TypeError",
+        "error_code": "TYPE_ERROR"
+      },
+      "assertions": [
+        "exception type == TypeError",
+        "error_code == 'TYPE_ERROR'"
+      ]
+    },
+    {
+      "id": "cache_performance",
+      "name": "Cache Hit Performance",
+      "category": "performance",
+      "input": {
+        "names": ["Test"] * 100,
+        "ensure_unique": false
+      },
+      "expected_output": {
+        "cache_hit_rate": 0.99,
+        "cold_latency_ms_threshold": 5.0,
+        "warm_latency_ms_threshold": 1.0
+      },
+      "assertions": [
+        "cache_hit_rate > 0.95",
+        "mean_warm_latency < 1.0",
+        "mean_cold_latency > 2.0"
+      ]
+    },
+    {
+      "id": "idempotency",
+      "name": "Idempotency Key Replay",
+      "category": "correctness",
+      "input": {
+        "name": "Idempotent Test",
+        "ensure_unique": false,
+        "request_id": "req-idempotent-001",
+        "call_count": 2
+      },
+      "expected_output": {
+        "all_responses_identical": true,
+        "second_is_replay": true
+      },
+      "assertions": [
+        "response_1 == response_2",
+        "response_2['idempotency_replay'] == true",
+        "response_2['latency_ms'] < response_1['latency_ms']"
+      ]
+    },
+    {
+      "id": "timeout_large_batch",
+      "name": "Timeout on Large Batch",
+      "category": "reliability",
+      "input": {
+        "names": [f"Name {i}" for i in range(10000)],
+        "ensure_unique": false,
+        "timeout_ms": 1
+      },
+      "expected_error": {
+        "type": "TimeoutError",
+        "error_code": "TIMEOUT"
+      },
+      "assertions": [
+        "exception type == TimeoutError",
+        "error_code == 'TIMEOUT'",
+        "elapsed_ms < timeout_ms * 1.2"
+      ]
+    },
+    {
+      "id": "audit_logging",
+      "name": "Audit Logging with PII Masking",
+      "category": "observability",
+      "input": {
+        "name": "John Doe",
+        "ensure_unique": false
+      },
+      "expected_output": {
+        "log_contains_request_id": true,
+        "log_contains_plaintext": false,
+        "log_contains_hash": true,
+        "log_contains_slug": true
+      },
+      "assertions": [
+        "'request_id' in logs",
+        "'John Doe' not in logs",
+        "sha256_hash('John Doe') in logs",
+        "'john-doe' in logs"
+      ]
+    }
+  ]
+}
