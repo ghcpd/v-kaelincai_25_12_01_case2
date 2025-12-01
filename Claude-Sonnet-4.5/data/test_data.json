@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Hello World",
+    "ensure_unique": false,
+    "expected_slug": "hello-world",
+    "description": "Basic deterministic slug"
+  },
+  {
+    "name": "Hello World",
+    "ensure_unique": false,
+    "expected_slug": "hello-world",
+    "description": "Duplicate name - should produce same slug"
+  },
+  {
+    "name": "Café Résumé",
+    "ensure_unique": false,
+    "expected_slug": "cafe-resume",
+    "description": "Unicode normalization test"
+  },
+  {
+    "name": "𝓗𝓮𝓵𝓵𝓸 𝓦𝓸𝓻𝓵𝓭",
+    "ensure_unique": false,
+    "expected_slug": "hello-world",
+    "description": "Mathematical alphanumeric symbols"
+  },
+  {
+    "name": "Test!!!User@@@Name###",
+    "ensure_unique": false,
+    "expected_slug": "test-user-name",
+    "description": "Special character sanitization"
+  },
+  {
+    "name": "Multiple   Spaces   Between",
+    "ensure_unique": false,
+    "expected_slug": "multiple-spaces-between",
+    "description": "Multiple spaces collapsed to single hyphen"
+  },
+  {
+    "name": "  Leading and Trailing  ",
+    "ensure_unique": false,
+    "expected_slug": "leading-and-trailing",
+    "description": "Trim leading/trailing whitespace"
+  },
+  {
+    "name": "CamelCaseExample",
+    "ensure_unique": false,
+    "expected_slug": "camelcaseexample",
+    "description": "CamelCase to lowercase"
+  },
+  {
+    "name": "Unique Test 1",
+    "ensure_unique": true,
+    "expected_slug_pattern": "unique-test-1-[a-f0-9]{8}",
+    "description": "Unique slug with suffix"
+  },
+  {
+    "name": "Batch Item One",
+    "ensure_unique": false,
+    "expected_slug": "batch-item-one",
+    "description": "Batch test case 1"
+  },
+  {
+    "name": "Batch Item Two",
+    "ensure_unique": false,
+    "expected_slug": "batch-item-two",
+    "description": "Batch test case 2"
+  },
+  {
+    "name": "Batch Item One",
+    "ensure_unique": false,
+    "expected_slug": "batch-item-one",
+    "description": "Batch duplicate - should match first"
+  }
+]
