@@ -1,0 +1,13 @@
+{
+  "Appointment": {
+    "id": "string (uuid)",
+    "slug": "string (friendly url, lower-case, hyphen-separated)",
+    "user_id": "string",
+    "start": "UTC iso8601 datetime",
+    "end": "UTC iso8601 datetime",
+    "title": "string",
+    "status": "created|calendar_confirmed|calendar_failed|compensated",
+    "calendar_id": "string | null",
+    "idempotency_key": "optional string"
+  }
+}
