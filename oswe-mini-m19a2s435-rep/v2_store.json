@@ -1,0 +1,23 @@
+{
+  "slugs": {
+    "e4965c06-919d-4545-b5a5-53db6e67f67c": "unique-name-53a08b20",
+    "6f2308d4-92ca-4096-80e1-e2d96210186f": "retry-test-1daff3e7",
+    "e9f461cb-bbc4-4584-ae66-55b348e77203": "transient-test-657432fb",
+    "f8a385bd-1a66-46b6-8dbb-265773e75483": "unique-name-fd8b1827",
+    "fcce298d-d39a-4b02-8bc7-353df7e258e7": "retry-test-0b296a59",
+    "dcf49eae-1ae4-4da3-89ae-9109b2b6c584": "transient-test-ccad2697",
+    "5c884bc0-03fd-40aa-a64d-8beeecdf557f": "unique-name-ee75cb4d",
+    "bc061610-13c7-40cd-910a-25d844ea325c": "retry-test-f78956e9",
+    "fe1208b4-2e8e-4cfa-8f93-039120f13e13": "transient-test-d64b0292",
+    "2a0fbaad-c2b9-4597-9581-29304f0ee713": "unique-name-3b9c92a9",
+    "783587e6-8698-4453-a819-7038e817b77a": "retry-test-0bb41f30",
+    "54c11a3f-0916-4fa3-8c36-51f8a4c4bd58": "transient-test-d0da3bba",
+    "efd4ce51-e63e-47d9-8935-a35e32203a41": "unique-name-92e5f2fa",
+    "08eb0b9e-c4f9-42ed-a081-ece4c355b603": "retry-test-62b4f9ff",
+    "3bc4a075-656b-40ca-ac60-f19546f03ff2": "transient-test-26c89116",
+    "02589f06-41e9-40ca-9c71-fb3e2691a474": "unique-name-3a0e8f2a",
+    "cec7bf40-6dc3-4054-a166-2bd335dc896d": "retry-test-423ecd10",
+    "7a1e9c5b-d649-4665-a7bf-0afc34b10e03": "transient-test-f1f6d3d9"
+  },
+  "outbox": []
+}
