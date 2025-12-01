@@ -1,0 +1,51 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_________ test_slugify_name_is_deterministic_when_not_ensuring_unique _________
+
+    def test_slugify_name_is_deterministic_when_not_ensuring_unique():
+        # Same input should yield same output when ensure_unique is False
+        name = "Hello World"
+        first = slugify_name(name, ensure_unique=False)
+        second = slugify_name(name, ensure_unique=False)
+>       assert first == second, (
+            "Expected slugify_name to be deterministic for the same input when "
+            "ensure_unique=False"
+        )
+E       AssertionError: Expected slugify_name to be deterministic for the same input when ensure_unique=False
+E       assert 'hello-world-f65e0b4f' == 'hello-world-8262e32d'
+E         - hello-world-8262e32d
+E         + hello-world-f65e0b4f
+
+tests\test_randomizer.py:10: AssertionError
+_________________ test_batch_slugify_consistent_across_calls __________________
+
+    def test_batch_slugify_consistent_across_calls():
+        # Loading sample data with duplicates to illustrate flakiness across batch invocations
+        with open("data/sample_names.json", "r", encoding="utf-8") as f:
+            names = json.load(f)
+    
+        first_batch = batch_slugify(names, ensure_unique=False)
+        second_batch = batch_slugify(names, ensure_unique=False)
+    
+>       assert first_batch == second_batch, (
+            "Expected batch_slugify to be stable for the same input list when "
+            "ensure_unique=False"
+        )
+E       AssertionError: Expected batch_slugify to be stable for the same input list when ensure_unique=False
+E       assert {'Another Nam...rld-74f611df'} == {'Another Nam...rld-121adf9e'}
+E         Differing items:
+E         {'Another Name': 'another-name-c607f899'} != {'Another Name': 'another-name-a3e91504'}
+E         {'Hello World': 'hello-world-74f611df'} != {'Hello World': 'hello-world-121adf9e'}
+E         Use -v to get more diff
+
+tests\test_randomizer.py:24: AssertionError
+============================== warnings summary ===============================
+..\..\..\Users\v-kaelincai\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:156: 98 warnings
+  C:\Users\v-kaelincai\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:156: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    return asyncio.iscoroutinefunction(obj)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_randomizer.py::test_slugify_name_is_deterministic_when_not_ensuring_unique
+FAILED tests/test_randomizer.py::test_batch_slugify_consistent_across_calls
+2 failed, 98 warnings in 0.11s

@@ -1,0 +1,20 @@
+{
+  "idempotent_base_slug": {
+    "slug": "hello-world"
+  },
+  "unique_suffix": {
+    "slug_pattern": "^hello-world-[0-9a-f]{8}$"
+  },
+  "retry_backoff": {
+    "slug": "flaky-service",
+    "retry_attempts": 1
+  },
+  "timeout_circuit_breaker": {
+    "error_code": "TIMEOUT",
+    "circuit_open": true
+  },
+  "compensation_saga": {
+    "slug": "to-be-rolled-back",
+    "slug_status": "RELEASED"
+  }
+}

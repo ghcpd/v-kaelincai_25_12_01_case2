@@ -1,0 +1,41 @@
+[
+  {
+    "scenario": "idempotent_base_slug",
+    "name": "Hello World",
+    "ensure_unique": false,
+    "idempotency_key": "idemp-1",
+    "expected_slug": "hello-world"
+  },
+  {
+    "scenario": "unique_suffix",
+    "name": "Hello World",
+    "ensure_unique": true,
+    "idempotency_key": "idemp-uni-1",
+    "expected_slug_pattern": "^hello-world-[0-9a-f]{8}$"
+  },
+  {
+    "scenario": "retry_backoff",
+    "name": "Flaky Service",
+    "ensure_unique": false,
+    "idempotency_key": "idemp-retry-1",
+    "simulate": {"failures_before_success": 1},
+    "expected_slug": "flaky-service"
+  },
+  {
+    "scenario": "timeout_circuit_breaker",
+    "name": "Slow Name",
+    "ensure_unique": false,
+    "idempotency_key": "idemp-timeout-1",
+    "simulate": {"delay_ms": 600},
+    "expected_error_code": "TIMEOUT"
+  },
+  {
+    "scenario": "compensation_saga",
+    "name": "To Be Rolled Back",
+    "ensure_unique": false,
+    "idempotency_key": "idemp-comp-1",
+    "simulate": {"force_downstream_failure": true},
+    "expected_slug": "to-be-rolled-back",
+    "expected_slug_status": "RELEASED"
+  }
+]
