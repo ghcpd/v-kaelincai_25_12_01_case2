@@ -1,0 +1,57 @@
+[
+  {
+    "id": "case_success",
+    "description": "Create appointment successfully and persisted with calendar event",
+    "payload": {
+      "user_id": "user_1",
+      "start": "2025-12-15T09:00:00Z",
+      "end": "2025-12-15T10:00:00Z",
+      "title": "Dentist",
+      "idempotency_key": "case_success"
+    }
+  },
+  {
+    "id": "case_idempotent_repeat",
+    "description": "Same create requested twice (idempotency), should create once",
+    "payload": {
+      "user_id": "user_1",
+      "start": "2025-12-16T09:00:00Z",
+      "end": "2025-12-16T10:00:00Z",
+      "title": "Therapy",
+      "idempotency_key": "case_idempotent_repeat"
+    }
+  },
+  {
+    "id": "case_calendar_failure_then_recovery",
+    "description": "External calendar fails first then succeeds on retry",
+    "payload": {
+      "user_id": "user_2",
+      "start": "2025-12-17T11:00:00Z",
+      "end": "2025-12-17T12:00:00Z",
+      "title": "Checkup",
+      "idempotency_key": "case_calendar_failure_then_recovery"
+    }
+  },
+  {
+    "id": "case_timeout_and_circuit_breaker",
+    "description": "Calendar times out repeatedly; circuit breaker opens and returns a 503",
+    "payload": {
+      "user_id": "user_3",
+      "start": "2025-12-18T13:00:00Z",
+      "end": "2025-12-18T14:00:00Z",
+      "title": "Interview",
+      "idempotency_key": "case_timeout_and_circuit_breaker"
+    }
+  },
+  {
+    "id": "case_compensation_on_partial_failure",
+    "description": "Create appointment but notification or calendar fails; require Saga compensation to roll back",
+    "payload": {
+      "user_id": "user_4",
+      "start": "2025-12-19T15:00:00Z",
+      "end": "2025-12-19T16:00:00Z",
+      "title": "Meeting",
+      "idempotency_key": "case_compensation_on_partial_failure"
+    }
+  }
+]
