@@ -1,0 +1,52 @@
+{
+  "metrics": {
+    "requests_total": 7,
+    "idempotency_hits": 1,
+    "outbox_events": 6,
+    "outbox_size": 6
+  },
+  "outbox": [
+    {
+      "event": "slug_created",
+      "name": "A",
+      "slug": "a",
+      "timestamp": 1764573211.863584,
+      "request_id": null
+    },
+    {
+      "event": "slug_created",
+      "name": "A",
+      "slug": "a",
+      "timestamp": 1764573211.8636014,
+      "request_id": null
+    },
+    {
+      "event": "slug_created",
+      "name": "B",
+      "slug": "b",
+      "timestamp": 1764573211.8636088,
+      "request_id": null
+    },
+    {
+      "event": "slug_created",
+      "name": "C",
+      "slug": "c",
+      "timestamp": 1764573211.8636124,
+      "request_id": null
+    },
+    {
+      "event": "slug_created",
+      "name": "A",
+      "slug": "a-6dcd4ce2d401b",
+      "timestamp": 1764573211.863615,
+      "request_id": null
+    },
+    {
+      "event": "slug_created",
+      "name": "B",
+      "slug": "b-ae4f281dd401b",
+      "timestamp": 1764573211.863659,
+      "request_id": null
+    }
+  ]
+}
