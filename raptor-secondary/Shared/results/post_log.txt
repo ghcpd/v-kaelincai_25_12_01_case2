@@ -1,0 +1,10 @@
+{"event": "appointment_created", "idempotency_key": "idemp-1", "appointment_id": "appt_ff79968c4963", "slug": "hello-world", "ensure_unique": false, "state": "PERSISTED", "request_id": "slug-ef193feeafad", "masked_name": "hash:a591a6d4", "timestamp": 1764575168.3507838}
+{"event": "idempotency_hit", "idempotency_key": "idemp-1", "slug": "hello-world", "state": "PERSISTED", "timestamp": 1764575168.3515353}
+{"event": "appointment_created", "idempotency_key": "idemp-uni-1", "appointment_id": "appt_1dbaf35c8e53", "slug": "hello-world-d4e969c3", "ensure_unique": true, "state": "PERSISTED", "request_id": "slug-3a496a4b91a0", "masked_name": "hash:a591a6d4", "timestamp": 1764575168.3668962}
+{"event": "slugify_failed", "idempotency_key": "idemp-retry-1", "error": "RuntimeError", "message": "simulated failure", "attempt": 1, "timestamp": 1764575168.3699164}
+{"event": "appointment_created", "idempotency_key": "idemp-retry-1", "appointment_id": "appt_49183b998ae9", "slug": "flaky-service", "ensure_unique": false, "state": "PERSISTED", "request_id": "slug-27d592638b48", "masked_name": "hash:14f3fcb5", "timestamp": 1764575168.3906043}
+{"event": "slugify_failed", "idempotency_key": "idemp-timeout-1", "error": "TimeoutError", "message": "slugifier timeout", "attempt": 1, "timestamp": 1764575169.0076084}
+{"event": "slugify_failed", "idempotency_key": "idemp-timeout-1", "error": "TimeoutError", "message": "slugifier timeout", "attempt": 2, "timestamp": 1764575169.6285408}
+{"event": "slugify_failed", "idempotency_key": "idemp-timeout-1", "error": "TimeoutError", "message": "slugifier timeout", "timestamp": 1764575170.2414763}
+{"event": "compensated", "slug": "to-be-rolled-back", "idempotency_key": "idemp-comp-1", "timestamp": 1764575170.2447639}
+{"event": "appointment_created", "idempotency_key": "idemp-comp-1", "appointment_id": "appt_2b711fe8330a", "slug": "to-be-rolled-back", "ensure_unique": false, "state": "FAILED", "request_id": "slug-747d406e6c83", "masked_name": "hash:0038b4d0", "timestamp": 1764575170.245734}

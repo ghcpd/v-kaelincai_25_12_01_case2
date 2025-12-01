@@ -1,0 +1,10 @@
+{"event": "appointment_created", "idempotency_key": "idemp-1", "appointment_id": "appt_ff79968c4963", "slug": "hello-world", "ensure_unique": false, "state": "PERSISTED", "request_id": "slug-c2e376711433", "masked_name": "hash:a591a6d4", "timestamp": 1764575930.695966}
+{"event": "idempotency_hit", "idempotency_key": "idemp-1", "slug": "hello-world", "state": "PERSISTED", "timestamp": 1764575930.6968935}
+{"event": "appointment_created", "idempotency_key": "idemp-uni-1", "appointment_id": "appt_1dbaf35c8e53", "slug": "hello-world-d4e969c3", "ensure_unique": true, "state": "PERSISTED", "request_id": "slug-59ff95659df3", "masked_name": "hash:a591a6d4", "timestamp": 1764575930.7098925}
+{"event": "slugify_failed", "idempotency_key": "idemp-retry-1", "error": "RuntimeError", "message": "simulated failure", "attempt": 1, "timestamp": 1764575930.7139807}
+{"event": "appointment_created", "idempotency_key": "idemp-retry-1", "appointment_id": "appt_49183b998ae9", "slug": "flaky-service", "ensure_unique": false, "state": "PERSISTED", "request_id": "slug-21d833706848", "masked_name": "hash:14f3fcb5", "timestamp": 1764575930.7301242}
+{"event": "slugify_failed", "idempotency_key": "idemp-timeout-1", "error": "TimeoutError", "message": "slugifier timeout", "attempt": 1, "timestamp": 1764575931.3429625}
+{"event": "slugify_failed", "idempotency_key": "idemp-timeout-1", "error": "TimeoutError", "message": "slugifier timeout", "attempt": 2, "timestamp": 1764575931.9530535}
+{"event": "slugify_failed", "idempotency_key": "idemp-timeout-1", "error": "TimeoutError", "message": "slugifier timeout", "timestamp": 1764575932.5698166}
+{"event": "compensated", "slug": "to-be-rolled-back", "idempotency_key": "idemp-comp-1", "timestamp": 1764575932.5734265}
+{"event": "appointment_created", "idempotency_key": "idemp-comp-1", "appointment_id": "appt_2b711fe8330a", "slug": "to-be-rolled-back", "ensure_unique": false, "state": "FAILED", "request_id": "slug-7e85c7817c3e", "masked_name": "hash:0038b4d0", "timestamp": 1764575932.5749276}

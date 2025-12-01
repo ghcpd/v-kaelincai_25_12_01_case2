@@ -1,0 +1,15 @@
+{
+  "pre": {
+    "exit_code": 1,
+    "tests_total": 2,
+    "tests_passed": 0,
+    "tests_failed": 2
+  },
+  "post": {
+    "exit_code": 0,
+    "tests_total": 5,
+    "tests_passed": 5,
+    "tests_failed": 0
+  },
+  "rollout_guidance": "Route traffic to v2 after shadow traffic validation; monitor idempotency hit rate and circuit breaker state."
+}
